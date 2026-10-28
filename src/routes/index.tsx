@@ -739,7 +739,8 @@ function Lines({ blocks, onChange, row, ratio }: { blocks: Block[]; onChange: (b
               </div>
               <Lines blocks={b.children ?? []} onChange={(c) => set(i, { children: c })} />
             </section>
-            {b.num?.startsWith("٤") && <SimLinks />}
+            {b.num?.startsWith("٢") && <SimLinks only={0} />}
+            {b.num?.startsWith("٤") && <SimLinks only={1} />}
             </>);
           default: return null;
         }
@@ -748,14 +749,14 @@ function Lines({ blocks, onChange, row, ratio }: { blocks: Block[]; onChange: (b
   );
 }
 
-function SimLinks() {
+function SimLinks({ only }: { only: 0 | 1 }) {
   const items = [
     { to: "/simulation" as const, icon: "🪐", title: "محاكي حركة الكواكب والجاذبية", sub: "مدارات الكواكب حول الشمس وتأثير الكتلة" },
     { to: "/satellite" as const, icon: "🛰️", title: "محاكي الأقمار الصناعية والزمكان", sub: "مدفع نيوتن وسرعة الإفلات وانحناء الضوء" },
   ];
   return (
-    <div dir="rtl" className="my-8 grid gap-4 md:grid-cols-2">
-      {items.map((it) => (
+    <div dir="rtl" className="my-8 grid gap-4">
+      {[items[only]!].map((it) => (
         <Link key={it.to} to={it.to} className="group relative overflow-hidden rounded-3xl border-2 border-primary/60 bg-card px-6 py-7 shadow-xl transition hover:-translate-y-1 hover:border-primary hover:shadow-2xl">
           <div className="absolute inset-x-0 top-0 h-1.5 bg-primary" />
           <div className="flex items-center gap-4">
@@ -829,7 +830,7 @@ function Stars() {
   return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 -z-10" />;
 }
 
-const LS = "lesson-blocks-v2";
+const LS = "lesson-blocks-v3";
 
 function Lesson() {
   const [blocks, setBlocks] = useState<Block[]>(defaultBlocks);
