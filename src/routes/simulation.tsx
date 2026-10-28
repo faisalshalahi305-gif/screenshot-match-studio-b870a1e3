@@ -158,7 +158,7 @@ function SimulationPage() {
       </Suspense>
 
       {/* Left tool buttons */}
-      <div className="absolute left-3 bottom-4 z-20 flex flex-col gap-1.5">
+      <div className="hud absolute left-3 bottom-4 z-20 flex flex-col gap-1.5">
         {([["fate", "تحكم", "لوحة التحكم"], ["cam", "كاميرا", "الكاميرا"], ["stats", "بيانات", "البيانات"], ["lines", "مسارات", "المسارات"]] as [typeof open, string, string][]).map(([k, ic, l]) => (
           <button key={k} onClick={() => setOpen((o) => (o === k ? null : k))} aria-label={l} title={l}
             className={`grid h-7 min-w-14 place-items-center rounded-full px-2 text-[10px] border border-border/40 text-sm backdrop-blur-md transition ${open === k ? "bg-primary text-primary-foreground" : "bg-background/50 hover:bg-foreground/10"}`}>{ic}</button>
@@ -166,7 +166,7 @@ function SimulationPage() {
       </div>
 
       {open && (
-        <div className="absolute left-14 bottom-4 z-20 max-w-[80vw] rounded-lg border border-border/40 bg-background/50 p-2 text-[11px] backdrop-blur-md" dir="rtl">
+        <div className="hud hud-panel absolute left-14 bottom-4 z-20 max-w-[80vw] rounded-lg border border-border/40 bg-background/50 p-2 text-[11px] backdrop-blur-md" dir="rtl">
           {open === "fate" && (
             <div className="w-[min(300px,78vw)] space-y-1">
               <div className="grid grid-cols-2 gap-1">
@@ -255,7 +255,7 @@ function SimulationPage() {
         const left = Math.max(0, RACE_DELAY_S - R.realT);
         const accelEnd = RACE_DELAY_S + RACE_MAX_DV / RACE_RATE;
         return (
-          <div className="pointer-events-none absolute inset-x-0 top-2 z-20 mx-auto flex w-[min(560px,96vw)] flex-col gap-1">
+          <div className="hud pointer-events-none absolute inset-x-0 top-2 z-20 mx-auto flex w-[min(560px,96vw)] flex-col gap-1">
             <div className="text-center text-[11px] font-semibold text-primary">
               {R.done ? "انتهت التجربة — النتائج النهائية" : left > 0 ? `افتراق تدريجي — تبدأ المقارنة بعد ${Math.ceil(left)} ث` : R.realT < accelEnd ? "الكوكب الأسرع يتسارع ويتغير مداره وزمن دورته" : "مقارنة المدارين عند اختلاف السرعة"} · الزمن المنقضي {fmt(days, 0)} يوم
             </div>

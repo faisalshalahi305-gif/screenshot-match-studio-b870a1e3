@@ -174,3 +174,13 @@ summary::-webkit-details-marker { display: none; }
   50% { box-shadow: 0 0 22px color-mix(in oklab, var(--gc) 75%, transparent); }
 }
 .fx-pulse { animation: fx-pulse 2.6s ease-in-out infinite; }
+
+/* Classroom / projector: enlarge simulator controls on big screens */
+@media (min-width: 1200px) {
+  .hud { zoom: 1.5; }
+  .hud-panel { max-height: calc(80vh / 1.5) !important; overflow-y: auto; }
+}
+@media (min-width: 1700px) {
+  .hud { zoom: 1.8; }
+  .hud-panel { max-height: calc(80vh / 1.8) !important; }
+}
