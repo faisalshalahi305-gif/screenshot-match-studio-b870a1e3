@@ -587,6 +587,30 @@ function Lines({ blocks, onChange, row, ratio }: { blocks: Block[]; onChange: (b
               ))}
               </div>
             </div>);
+          case "table3": { const col = b.k ?? "#38bdf8"; const n = Math.floor((b.items?.length ?? 0) / 2); return wrap(
+            <div className="overflow-hidden rounded-2xl border" style={{ borderColor: `color-mix(in oklab, ${col} 40%, transparent)` }}>
+              <div className="grid grid-cols-[1fr_2fr] text-sm font-bold" style={{ background: `color-mix(in oklab, ${col} 16%, transparent)`, color: col }}>
+                <div className="px-4 py-3">الحالة</div><div className="border-r px-4 py-3" style={{ borderColor: `color-mix(in oklab, ${col} 30%, transparent)` }}>وش يصير؟</div>
+              </div>
+              {Array.from({ length: n }, (_, r) => (
+                <div key={r} className="grid grid-cols-[1fr_2fr] border-t" style={{ borderColor: `color-mix(in oklab, ${col} 25%, transparent)`, background: r % 2 ? `color-mix(in oklab, ${col} 4%, transparent)` : undefined }}>
+                  <div className="px-4 py-4"><Field id={b.id + "t" + r} value={b.items![r * 2]} onChange={(x) => item(r * 2, x)} ph="الحالة" className="font-bold leading-relaxed" style={{ ...st, color: col }} /></div>
+                  <div className="border-r px-4 py-4" style={{ borderColor: `color-mix(in oklab, ${col} 25%, transparent)` }}><Field id={b.id + "d" + r} value={b.items![r * 2 + 1]} onChange={(x) => item(r * 2 + 1, x)} ph="الشرح" className="leading-[2]" style={st} /></div>
+                </div>
+              ))}
+            </div>); }
+          case "laws": { const col = b.k ?? "#38bdf8"; const n = Math.floor((b.items?.length ?? 0) / 2); const nums = ["١", "٢", "٣", "٤", "٥"]; return wrap(
+            <div className="rounded-2xl border bg-card/60 p-2" style={{ borderColor: `color-mix(in oklab, ${col} 35%, transparent)` }}>
+              {Array.from({ length: n }, (_, r) => (
+                <div key={r} className={`flex gap-4 px-4 py-5 ${r ? "border-t" : ""}`} style={{ borderColor: `color-mix(in oklab, ${col} 20%, transparent)` }}>
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-lg font-bold" style={{ borderColor: col, color: col, background: `color-mix(in oklab, ${col} 10%, transparent)` }}>{nums[r] ?? r + 1}</div>
+                  <div className="flex-1">
+                    <Field id={b.id + "t" + r} value={b.items![r * 2]} onChange={(x) => item(r * 2, x)} ph="العنوان" className="text-xl font-bold" style={{ ...st, color: col }} />
+                    <Field id={b.id + "d" + r} value={b.items![r * 2 + 1]} onChange={(x) => item(r * 2 + 1, x)} ph="الشرح" className="mt-2 leading-[2]" style={st} />
+                  </div>
+                </div>
+              ))}
+            </div>); }
           case "tpl": return wrap(<div tabIndex={-1} className="outline-none" onClick={() => setActive(b.id)}><TemplateEmbed id={b.src} onPick={(src) => set(i, { src })} o={b.o} onEdit={(k, v) => set(i, { o: { ...(b.o ?? {}), [k]: v } })} color={b.c} scale={b.s ? SIZES[b.s]! : 1} /></div>);
           case "img": return wrap(<figure className="space-y-3"><Pic src={b.src} onChange={(src) => set(i, { src })} />{b.text && txt("وصف الصورة")}</figure>);
           case "media": return wrap(
