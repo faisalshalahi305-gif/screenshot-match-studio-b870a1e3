@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { S2 } from "@/components/sat/sat2-state";
 import { R_EARTH, orbitalSpeed, escapeSpeed, gravityAt, presetSpeed, launch, perigee, deflectionArcsec, type Preset } from "@/lib/sat-physics";
@@ -6,6 +6,7 @@ import { R_EARTH, orbitalSpeed, escapeSpeed, gravityAt, presetSpeed, launch, per
 const Sat2Scene = lazy(() => import("@/components/sat/Sat2Scene"));
 
 export const Route = createFileRoute("/satellite")({
+  beforeLoad: () => { throw redirect({ to: "/" }); }, // SIM_LOCK: temporary lock
   ssr: false,
   head: () => ({
     meta: [

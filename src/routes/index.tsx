@@ -168,7 +168,7 @@ function Field({ id, value, onChange, className = "", ph, onKeyDown, style }: {
   useEffect(() => { if (focusId === id && r.current) { focusId = null; focusEnd(r.current); } }, [id]);
   return (
     <div
-      ref={r} data-line contentEditable suppressContentEditableWarning data-ph={ph} style={style}
+      ref={r} data-line contentEditable={false} suppressContentEditableWarning data-ph={ph} style={style}
       onInput={(e) => onChange(readField(e.currentTarget))}
       onPaste={(e) => {
         e.preventDefault();
@@ -781,7 +781,7 @@ function SimLinks({ only }: { only: 0 | 1 }) {
   return (
     <div dir="rtl" className="my-8 grid gap-4">
       {[items[only]!].map((it) => (
-        <Link key={it.to} to={it.to} className="group relative overflow-hidden rounded-3xl border-2 border-primary/60 bg-card px-6 py-7 shadow-xl transition hover:-translate-y-1 hover:border-primary hover:shadow-2xl">
+        <div key={it.to} aria-disabled className="relative cursor-not-allowed overflow-hidden rounded-3xl border-2 border-primary/60 bg-card px-6 py-7 opacity-70 shadow-xl">
           <div className="absolute inset-x-0 top-0 h-1.5 bg-primary" />
           <div className="flex items-center gap-4">
             <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-primary/15 text-4xl">{it.icon}</span>
@@ -789,9 +789,9 @@ function SimLinks({ only }: { only: 0 | 1 }) {
               <div className="text-xl font-extrabold leading-snug text-primary md:text-2xl">{it.title}</div>
               <div className="mt-1 text-sm text-muted-foreground md:text-base">{it.sub}</div>
             </div>
-            <span className="mr-auto text-2xl text-primary transition group-hover:-translate-x-1">←</span>
+            <span className="mr-auto text-2xl">🔒</span>
           </div>
-        </Link>
+        </div>
       ))}
     </div>
   );
@@ -862,6 +862,7 @@ function Lesson() {
   const [locked, setLocked] = useState(true);
   const taps = useRef<{ n: number; t: number }>({ n: 0, t: 0 });
   const tap = () => { const now = Date.now(); const c = taps.current; c.n = now - c.t < 1500 ? c.n + 1 : 1; c.t = now; if (c.n >= 10) { c.n = 0; setLocked(false); setMode({ view: false }); } };
+  void tap;
   useEffect(() => {
     if (!locked) { document.querySelectorAll("[data-ro]").forEach((el) => { el.removeAttribute("data-ro"); el.setAttribute("contenteditable", "true"); }); return; }
     const lock = () => document.querySelectorAll('[contenteditable="true"],[contenteditable=""]').forEach((el) => { el.setAttribute("contenteditable", "false"); el.setAttribute("data-ro", ""); });
@@ -961,7 +962,7 @@ function Lesson() {
         <div ref={edRef} className={`mx-auto max-w-5xl px-2 py-6 text-lg md:px-8`}>
           <Lines blocks={body} onChange={(b) => change(meta ? [...b, meta] : b)} />
         </div>
-        <footer onClick={locked ? tap : undefined} className="select-none py-8 text-center text-muted-foreground"><Field id="meta4" value={hv(4)} onChange={(v) => setH(4, v)} ph="سطر الإعداد" className="px-4" /></footer>
+        <footer className="select-none py-8 text-center text-muted-foreground"><Field id="meta4" value={hv(4)} onChange={(v) => setH(4, v)} ph="سطر الإعداد" className="px-4" /></footer>
       </main>
     </ModeCtx.Provider>
   );
