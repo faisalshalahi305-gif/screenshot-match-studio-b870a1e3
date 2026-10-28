@@ -862,6 +862,7 @@ function Lesson() {
   const [locked, setLocked] = useState(true);
   const taps = useRef<{ n: number; t: number }>({ n: 0, t: 0 });
   const tap = () => { const now = Date.now(); const c = taps.current; c.n = now - c.t < 1500 ? c.n + 1 : 1; c.t = now; if (c.n >= 10) { c.n = 0; setLocked(false); setMode({ view: false }); } };
+  void tap;
   useEffect(() => {
     if (!locked) { document.querySelectorAll("[data-ro]").forEach((el) => { el.removeAttribute("data-ro"); el.setAttribute("contenteditable", "true"); }); return; }
     const lock = () => document.querySelectorAll('[contenteditable="true"],[contenteditable=""]').forEach((el) => { el.setAttribute("contenteditable", "false"); el.setAttribute("data-ro", ""); });
