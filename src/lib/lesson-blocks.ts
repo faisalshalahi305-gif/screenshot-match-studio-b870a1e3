@@ -1,4 +1,4 @@
-export type BlockType = "p" | "h2" | "h3" | "list" | "qa" | "eq" | "cards" | "compare" | "img" | "media" | "section" | "callout" | "color"
+export type BlockType = "p" | "h2" | "h3" | "list" | "qa" | "eq" | "cards" | "compare" | "table3" | "laws" | "img" | "media" | "section" | "callout" | "color"
   | "quote" | "def" | "life" | "explain" | "steps" | "summary" | "clarify"
   | "panel" | "framed" | "tab" | "inset" | "rail" | "dashed" | "split" | "bevel" | "capsule" | "tagbox"
   | "pointer" | "etch" | "corners" | "waves" | "shield" | "reticle" | "slats" | "gate"
