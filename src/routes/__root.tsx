@@ -80,12 +80,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "قوانين كبلر والجاذبية" },
       { name: "description", content: "درس فيزياء: قوانين كبلر وقانون الجذب العام" },
-      { name: "author", content: "Lovable" },
       { property: "og:title", content: "قوانين كبلر والجاذبية" },
       { property: "og:description", content: "درس فيزياء: قوانين كبلر وقانون الجذب العام" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
