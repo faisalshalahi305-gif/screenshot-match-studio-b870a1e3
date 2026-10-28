@@ -182,5 +182,5 @@ summary::-webkit-details-marker { display: none; }
 }
 @media (min-width: 1700px) {
   .hud { zoom: 1.8; }
-  .hud-panel { max-height: calc(80vh / 1.8) !important; }
+  .hud-panel { max-height: calc(80vh / 1.8) !important; left: 4.75rem !important; }
 }
