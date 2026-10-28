@@ -854,7 +854,7 @@ function Stars() {
   return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 -z-10" />;
 }
 
-const LS = "lesson-blocks-v3";
+const LS = "lesson-blocks-v4";
 
 function Lesson() {
   const [blocks, setBlocks] = useState<Block[]>(defaultBlocks);
