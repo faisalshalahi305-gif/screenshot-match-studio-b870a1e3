@@ -716,7 +716,7 @@ function Lines({ blocks, onChange, row, ratio }: { blocks: Block[]; onChange: (b
                 {active === b.id && <Accent b={b} set={(x) => set(i, { k: x })} />}
               </div>);
           }
-          case "section": return wrap(
+          case "section": return wrap(<>
             <section className="my-6 rounded-3xl border border-border bg-card/60 px-4 py-6 md:px-10 md:py-8">
               <div className="mb-4 flex items-start gap-3">
               {b.num && <span className="mt-1 shrink-0 whitespace-nowrap rounded-xl bg-primary px-3 py-1.5 text-xl font-extrabold leading-tight text-primary-foreground md:text-3xl">{b.num}</span>}
@@ -738,10 +738,36 @@ function Lines({ blocks, onChange, row, ratio }: { blocks: Block[]; onChange: (b
                 }} />
               </div>
               <Lines blocks={b.children ?? []} onChange={(c) => set(i, { children: c })} />
-            </section>);
+            </section>
+            {b.num?.startsWith("٤") && <SimLinks />}
+            </>);
           default: return null;
         }
       })}
+    </div>
+  );
+}
+
+function SimLinks() {
+  const items = [
+    { to: "/simulation" as const, icon: "🪐", title: "محاكي حركة الكواكب والجاذبية", sub: "مدارات الكواكب حول الشمس وتأثير الكتلة" },
+    { to: "/satellite" as const, icon: "🛰️", title: "محاكي الأقمار الصناعية والزمكان", sub: "مدفع نيوتن وسرعة الإفلات وانحناء الضوء" },
+  ];
+  return (
+    <div dir="rtl" className="my-8 grid gap-4 md:grid-cols-2">
+      {items.map((it) => (
+        <Link key={it.to} to={it.to} className="group relative overflow-hidden rounded-3xl border-2 border-primary/60 bg-card px-6 py-7 shadow-xl transition hover:-translate-y-1 hover:border-primary hover:shadow-2xl">
+          <div className="absolute inset-x-0 top-0 h-1.5 bg-primary" />
+          <div className="flex items-center gap-4">
+            <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-primary/15 text-4xl">{it.icon}</span>
+            <div className="min-w-0 text-right">
+              <div className="text-xl font-extrabold leading-snug text-primary md:text-2xl">{it.title}</div>
+              <div className="mt-1 text-sm text-muted-foreground md:text-base">{it.sub}</div>
+            </div>
+            <span className="mr-auto text-2xl text-primary transition group-hover:-translate-x-1">←</span>
+          </div>
+        </Link>
+      ))}
     </div>
   );
 }
@@ -891,8 +917,7 @@ function Lesson() {
           <button onClick={() => setMode({ del: !mode.del })} aria-label="إدارة العناصر"
             className={`absolute left-4 top-4 rounded-full border border-border px-4 py-1 text-xl ${mode.del ? "bg-primary text-primary-foreground" : "bg-card/70"}`}>…</button>
           <button onClick={saveNow} className={`absolute right-4 top-4 rounded-full border border-border px-4 py-1 text-base font-bold ${saved ? "bg-success text-success-foreground" : "bg-card/70"}`}>{saved ? "✓ تم الحفظ" : "💾 حفظ"}</button>
-          <Link to="/simulation" className="absolute left-20 top-4 rounded-full border border-border bg-card/70 px-4 py-1 text-base font-bold">🪐 محاكاة النظام 3D</Link>
-          <Link to="/satellite" className="absolute left-20 top-14 rounded-full border border-border bg-card/70 px-4 py-1 text-base font-bold">🛰️ المحاكي 2</Link></>}
+          </>}
           <Field id="meta0" value={hv(0)} onChange={(v) => setH(0, v)} ph="سطر المادة" className="px-4 text-lg text-primary" />
           <Field id="meta1" value={hv(1)} onChange={(v) => setH(1, v)} ph="عنوان الدرس" className="mt-3 px-4 text-4xl font-extrabold md:text-6xl" />
           <div className="mt-6 flex flex-col items-center gap-2 text-lg">
