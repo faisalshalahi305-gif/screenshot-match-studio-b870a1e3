@@ -25,7 +25,6 @@ const SpaceScene = lazy(async () => {
 if (typeof window !== "undefined") window.setTimeout(() => sessionStorage.removeItem("sim-reloaded"), 10_000);
 
 export const Route = createFileRoute("/simulation")({
-  beforeLoad: () => { throw redirect({ to: "/" }); }, // SIM_LOCK: temporary lock
   ssr: false,
   head: () => ({
     meta: [

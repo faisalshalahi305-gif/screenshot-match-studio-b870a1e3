@@ -781,7 +781,7 @@ function SimLinks({ only }: { only: 0 | 1 }) {
   return (
     <div dir="rtl" className="my-8 grid gap-4">
       {[items[only]!].map((it) => (
-        <div key={it.to} aria-disabled className="relative cursor-not-allowed overflow-hidden rounded-3xl border-2 border-primary/60 bg-card px-6 py-7 opacity-70 shadow-xl">
+        <Link key={it.to} to={it.to} className="group relative block overflow-hidden rounded-3xl border-2 border-primary/60 bg-card px-6 py-7 shadow-xl transition hover:-translate-y-0.5 hover:shadow-2xl">
           <div className="absolute inset-x-0 top-0 h-1.5 bg-primary" />
           <div className="flex items-center gap-4">
             <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-primary/15 text-4xl">{it.icon}</span>
@@ -789,9 +789,9 @@ function SimLinks({ only }: { only: 0 | 1 }) {
               <div className="text-xl font-extrabold leading-snug text-primary md:text-2xl">{it.title}</div>
               <div className="mt-1 text-sm text-muted-foreground md:text-base">{it.sub}</div>
             </div>
-            <span className="mr-auto text-2xl">🔒</span>
+            <span className="mr-auto text-2xl transition group-hover:translate-x-1">⬅</span>
           </div>
-        </div>
+        </Link>
       ))}
     </div>
   );
