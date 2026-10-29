@@ -6,7 +6,6 @@ import { R_EARTH, orbitalSpeed, escapeSpeed, gravityAt, presetSpeed, launch, per
 const Sat2Scene = lazy(() => import("@/components/sat/Sat2Scene"));
 
 export const Route = createFileRoute("/satellite")({
-  beforeLoad: () => { throw redirect({ to: "/" }); }, // SIM_LOCK: temporary lock
   ssr: false,
   head: () => ({
     meta: [
