@@ -1,4 +1,4 @@
-import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Sim, PACE, RACE_DELAY_S, RACE_MAX_DV, RACE_RATE, SUN_MASS_PRESETS, SUN_MASS_KG } from "@/components/sim/sim-state";
 import type { CamMode, Show } from "@/components/sim/SpaceScene";
@@ -25,7 +25,6 @@ const SpaceScene = lazy(async () => {
 if (typeof window !== "undefined") window.setTimeout(() => sessionStorage.removeItem("sim-reloaded"), 10_000);
 
 export const Route = createFileRoute("/simulation")({
-  beforeLoad: () => { throw redirect({ to: "/" }); }, // SIM_LOCK: temporary lock
   ssr: false,
   head: () => ({
     meta: [
