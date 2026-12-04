@@ -962,7 +962,8 @@ function Lesson() {
         <div ref={edRef} className={`mx-auto max-w-5xl px-2 py-6 text-lg md:px-8`}>
           <Lines blocks={body} onChange={(b) => change(meta ? [...b, meta] : b)} />
         </div>
-        <footer className="select-none py-8 text-center text-muted-foreground"><Field id="meta4" value={hv(4)} onChange={(v) => setH(4, v)} ph="سطر الإعداد" className="px-4" /></footer>
+    <footer onClick={locked ? tap : undefined} className="select-none py-8 text-center text-muted-foreground">
+
       </main>
     </ModeCtx.Provider>
   );
